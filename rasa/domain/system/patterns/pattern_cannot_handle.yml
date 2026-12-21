@@ -1,5 +1,5 @@
 responses:
   utter_no_relevant_answer_found:
-    - text: I’m sorry, I can’t help with that.
+    - text: "Sorry, I can't help with that. I can help you place a shoe order, request a return, answer shoe store FAQs, or connect you to a human support agent."
       metadata:
         rephrase: True

@@ -1,0 +1,79 @@
+version: "3.1"
+
+actions:
+  - validate_order_code
+  - validate_return_reason
+  - action_create_return
+
+slots:
+  order_code:
+    type: text
+    mappings:
+      - type: from_llm
+
+  return_reason:
+    type: text
+    mappings:
+      - type: from_llm
+
+  confirm_return:
+    type: bool
+    mappings:
+      - type: from_llm
+
+  is_order_eligible:
+    type: bool
+    mappings:
+      - type: controlled
+
+  ineligibility_reason:
+    type: text
+    mappings:
+      - type: controlled
+
+  last_return_code:
+    type: text
+    mappings:
+      - type: controlled
+
+responses:
+  utter_ask_order_code:
+    - text: "Please provide your order code in the format ORD-XXXX (for example, ORD-1001)."
+      metadata:
+        rephrase: True
+
+  utter_ask_return_reason:
+    - text: "What is the reason for returning order {order_code}?"
+      metadata:
+        rephrase: True
+
+  utter_invalid_order_code_format:
+    - text: "That doesn't look like a valid order code. Please provide it in the format ORD-XXXX (for example, ORD-1001)."
+
+  utter_order_not_found:
+    - text: "I couldn't find an order with that code. Please double-check your ORD-XXXX code and try again."
+
+  utter_order_not_eligible:
+    - text: "Sorry, order {order_code} is not eligible for a return. {ineligibility_reason}"
+
+  utter_invalid_return_reason:
+    - text: "Please provide a brief return reason between 3 and 300 characters."
+
+  utter_ask_confirm_return:
+    - text: "Please confirm your return request for {order_code} (reason: {return_reason}). Shall I submit it?"
+      buttons:
+        - title: "Yes, submit return"
+          payload: "/SetSlots(confirm_return=true)"
+        - title: "No, cancel"
+          payload: "/SetSlots(confirm_return=false)"
+
+  utter_return_created:
+    - text: "Your return request has been submitted! Return code: {last_return_code}."
+
+  utter_return_cancelled:
+    - text: "No problem, I have cancelled this return request. Let me know if you need anything else."
+      metadata:
+        rephrase: True
+
+  utter_return_failed:
+    - text: "Sorry, I couldn't submit your return request: {action_error_message}"

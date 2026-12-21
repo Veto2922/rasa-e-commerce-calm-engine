@@ -2,6 +2,6 @@ version: "3.1"
 
 responses:
   utter_hello:
-    - text: "Hi there! Nice to meet you!"
+    - text: "Hi there! Welcome to the Shoes Order & Return Assistant. I can help you place a shoe order, request a return, or answer store FAQs."
       metadata:
         rephrase: True

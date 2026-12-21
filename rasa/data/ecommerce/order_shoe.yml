@@ -1,0 +1,56 @@
+flows:
+  order_shoe:
+    name: order shoe
+    description: Help the user place a new shoe order by collecting the shoe model, shoe size, and customer name, confirming the order summary, and submitting it.
+    steps:
+      - id: collect_shoe_model
+        collect: shoe_model
+        description: Name of the shoe model to order from the catalog (e.g., Air Runner Pro, Classic Street, Trail Blazer X, Urban Glide).
+        next:
+          - if: slots.backend_unavailable
+            then: backend_error_step
+          - else: collect_shoe_size
+
+      - id: collect_shoe_size
+        collect: shoe_size
+        description: Numeric EU shoe size to order, whole or half size (e.g., 40, 41, 42, 42.5, 43).
+        next:
+          - if: slots.backend_unavailable
+            then: backend_error_step
+          - else: collect_customer_name
+
+      - id: collect_customer_name
+        collect: customer_name
+        description: Customer full or first name for the order (2 to 80 characters; letters, spaces, hyphens, or apostrophes; e.g., Alice Smith).
+
+      - id: confirm_order_step
+        collect: confirm_order
+        ask_before_filling: true
+        description: Whether the user confirms placing the shoe order with the summarized model, size, customer name, and total price.
+        next:
+          - if: slots.confirm_order
+            then: create_order_step
+          - else:
+              - action: utter_order_cancelled
+                next: END
+
+      - id: create_order_step
+        action: action_create_order
+        next:
+          - if: slots.backend_unavailable
+            then: backend_error_step
+          - if: slots.action_error_code == "OUT_OF_STOCK"
+            then:
+              - action: utter_order_out_of_stock
+                next: END
+          - if: slots.action_error_code is not null
+            then:
+              - action: utter_order_failed
+                next: END
+          - else:
+              - action: utter_order_created
+                next: END
+
+      - id: backend_error_step
+        action: utter_backend_unavailable
+        next: END

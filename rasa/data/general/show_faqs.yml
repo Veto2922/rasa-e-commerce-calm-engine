@@ -1,6 +1,6 @@
 flows:
   show_faqs:
-    description: Show users the most frequently asked questions about Rasa and CALM
+    description: Show users the most frequently asked questions about the shoe store, catalog models, sizes, ordering, and return eligibility policy
     name: show_faqs
     steps:
       - action: utter_top_faqs

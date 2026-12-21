@@ -1,0 +1,24 @@
+version: "3.1"
+
+slots:
+  backend_unavailable:
+    type: bool
+    initial_value: false
+    mappings:
+      - type: controlled
+
+  action_error_code:
+    type: text
+    mappings:
+      - type: controlled
+
+  action_error_message:
+    type: text
+    mappings:
+      - type: controlled
+
+responses:
+  utter_backend_unavailable:
+    - text: "I'm having trouble reaching our store service right now. Please try again in a moment."
+      metadata:
+        rephrase: True

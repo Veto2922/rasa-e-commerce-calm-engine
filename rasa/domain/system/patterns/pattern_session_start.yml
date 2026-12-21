@@ -1,15 +1,16 @@
 version: "3.1"
+
 responses:
   utter_welcome:
     - text: |
-        Hi there! I'm {agent_name} 👋. I'm a starter kit with some example skills to help you get going. Add your own flows and FAQs to make me your own.
+        Hi there! I'm {agent_name}, your **Shoes Order & Return Assistant**.
 
-        Try a few examples:
+        Here are a few things you can try:
         {example_questions}
-    - text: "Hi there! I'm {agent_name}. I'm here to help. How can I assist you today?"
+    - text: "Hi there! I'm {agent_name}, your Shoes Order and Return Assistant. How can I help you today?"
       channel: "browser_audio"
   utter_help:
-    - text: "What can I help you with?"
+    - text: "How can I help with your shoe order or return?"
       metadata:
         rephrase: True
 

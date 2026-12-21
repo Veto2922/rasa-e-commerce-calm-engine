@@ -1,20 +1,22 @@
 recipe: default.v1
 language: en
-assistant_id: stringy-swell
+assistant_id: shoes-ecommerce-calm-assistant
+
 pipeline:
-- name: SearchReadyLLMCommandGenerator
-  llm:
-    model_group: gemini-flash
-  flow_retrieval:
-    active: false
+  - name: SearchReadyLLMCommandGenerator
+    llm:
+      model_group: gemini-flash
+    flow_retrieval:
+      active: false
+
 policies:
-- name: FlowPolicy
-- name: EnterpriseSearchPolicy
-  vector_store:
-    type: faiss
-    source: ./docs
-  llm:
-    model_group: gemini-flash
-  embeddings:
-    model_group: gemini-embeddings
-  check_relevancy: true
+  - name: FlowPolicy
+  - name: EnterpriseSearchPolicy
+    vector_store:
+      type: faiss
+      source: ./docs
+    llm:
+      model_group: gemini-flash
+    embeddings:
+      model_group: gemini-embeddings
+    check_relevancy: true

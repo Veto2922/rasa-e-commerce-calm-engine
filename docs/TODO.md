@@ -91,27 +91,27 @@
 ---
 
 ## Phase 5: Rasa CALM Shoes Assistant (`rasa/`)
-- [ ] Keep `rasa/config.yml` with `SearchReadyLLMCommandGenerator`, `FlowPolicy`, and `EnterpriseSearchPolicy` (FAISS over `./docs` with `gemini-flash` and `gemini-embeddings`).
-- [ ] Update `rasa/endpoints.yml` with env-expanded `action_endpoint.url` (`${RASA_ACTION_ENDPOINT_URL}`), PostgreSQL `tracker_store`, `nlg: type: rephrase` (kept enabled via `gemini-flash`), and `model_groups` (`gemini-flash`, `gemini-embeddings`).
-- [ ] Verify `rasa/credentials.yml` keeps the `rest:` channel enabled.
-- [ ] Adapt starter general flows (`rasa/data/general/`, `rasa/domain/general/`), `rasa/prompts/rephraser_demo_personality_prompt.jinja2`, and `rasa/docs/` KB documents to the Shoes Order & Return assistant:
-  - [ ] Update `hello`, `help`, `goodbye`, `pattern_session_start`, and `pattern_cannot_handle` messaging for the shoe store.
-  - [ ] Update `show_faqs` to list real shoe ordering, sizing, shipping, and return FAQs (instead of Rasa/CALM FAQs).
-  - [ ] Keep & tailor `leave_feedback` (post-conversation feedback) and `human_handoff` (escalating order/return issues to a live support agent).
-  - [ ] Populate `rasa/docs/` with concise shoe store policy/catalog/sizing/return KB markdown for `EnterpriseSearchPolicy`.
-- [ ] Create CALM domain files under `rasa/domain/ecommerce/`:
-  - [ ] `shared.yml` (shared status/error slots & responses such as `utter_backend_unavailable`)
-  - [ ] `order_shoe.yml` (order slots, validation/execution actions, order responses)
-  - [ ] `request_return.yml` (return slots, validation/execution actions, return responses)
-- [ ] Create CALM flow files under `rasa/data/ecommerce/`:
-  - [ ] `order_shoe.yml` (`collect` `shoe_model`, `shoe_size`, `customer_name`, `confirm_order` with `ask_before_filling: true`, branch on `confirm_order` and `backend_error` / `action_error_code`)
-  - [ ] `request_return.yml` (`collect` `order_code`, branch on eligibility, `collect` `return_reason`, `confirm_return` with `ask_before_filling: true`, branch on `confirm_return` and `backend_error` / `action_error_code`)
-- [ ] Implement modular custom actions in `rasa/actions/`:
-  - [ ] `backend_client.py` (async `httpx` client mirroring reference contract & error normalization)
-  - [ ] `order_actions.py` (`ValidateShoeModel`, `ValidateShoeSize`, `ValidateCustomerName`, `ActionCreateOrder`)
-  - [ ] `return_actions.py` (`ValidateOrderCode`, `ValidateReturnReason`, `ActionCreateReturn`)
-  - [ ] `__init__.py` (exposes all action classes cleanly)
-- [ ] Add `pytest` unit tests for the CALM custom actions in `tests/test_actions.py` (with mocked `BackendClient`).
+- [x] Keep `rasa/config.yml` with `SearchReadyLLMCommandGenerator`, `FlowPolicy`, and `EnterpriseSearchPolicy` (FAISS over `./docs` with `gemini-flash` and `gemini-embeddings`).
+- [x] Update `rasa/endpoints.yml` with env-expanded `action_endpoint.url` (`${RASA_ACTION_ENDPOINT_URL}`), PostgreSQL `tracker_store`, `nlg: type: rephrase` (kept enabled via `gemini-flash`), and `model_groups` (`gemini-flash`, `gemini-embeddings`).
+- [x] Verify `rasa/credentials.yml` keeps the `rest:` channel enabled.
+- [x] Adapt starter general flows (`rasa/data/general/`, `rasa/domain/general/`), `rasa/prompts/rephraser_demo_personality_prompt.jinja2`, and `rasa/docs/` KB documents to the Shoes Order & Return assistant:
+  - [x] Update `hello`, `help`, `goodbye`, `pattern_session_start`, and `pattern_cannot_handle` messaging for the shoe store.
+  - [x] Update `show_faqs` to list real shoe ordering, sizing, shipping, and return FAQs (instead of Rasa/CALM FAQs).
+  - [x] Keep & tailor `leave_feedback` (post-conversation feedback) and `human_handoff` (escalating order/return issues to a live support agent).
+  - [x] Populate `rasa/docs/` with concise shoe store policy/catalog/sizing/return KB markdown for `EnterpriseSearchPolicy`.
+- [x] Create CALM domain files under `rasa/domain/ecommerce/`:
+  - [x] `shared.yml` (shared status/error slots & responses such as `utter_backend_unavailable`)
+  - [x] `order_shoe.yml` (order slots, validation/execution actions, order responses)
+  - [x] `request_return.yml` (return slots, validation/execution actions, return responses)
+- [x] Create CALM flow files under `rasa/data/ecommerce/`:
+  - [x] `order_shoe.yml` (`collect` `shoe_model`, `shoe_size`, `customer_name`, `confirm_order` with `ask_before_filling: true`, branch on `confirm_order` and `backend_unavailable` / `action_error_code`)
+  - [x] `request_return.yml` (`collect` `order_code`, branch on eligibility, `collect` `return_reason`, `confirm_return` with `ask_before_filling: true`, branch on `confirm_return` and `backend_unavailable` / `action_error_code`)
+- [x] Implement modular custom actions in `rasa/actions/`:
+  - [x] `backend_client.py` (async `httpx` client mirroring reference contract & error normalization)
+  - [x] `order_actions.py` (`ValidateShoeModel`, `ValidateShoeSize`, `ValidateCustomerName`, `ActionCreateOrder`)
+  - [x] `return_actions.py` (`ValidateOrderCode`, `ValidateReturnReason`, `ActionCreateReturn`)
+  - [x] `__init__.py` (exposes all action classes cleanly)
+- [x] Add `pytest` unit tests for the CALM custom actions in `tests/test_actions.py` (with mocked `BackendClient`).
 
 ---
 

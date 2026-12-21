@@ -2,8 +2,7 @@ version: "3.1"
 
 responses:
   utter_goodbye:
-    - text: "Thanks for stopping by — take care!"
-    - text: "Thanks for the chat. Have a great day!"
-    - text: "Catch you later! Feel free to reach out anytime."
-    - text: "Goodbye for now — we're here if you need anything."
-    - text: "Take care! Let us know if you have any other questions."
+    - text: "Thanks for shopping with us — take care!"
+    - text: "Thanks for chatting with the Shoes Order & Return Assistant. Have a great day!"
+    - text: "Goodbye for now! Reach out anytime if you need help with an order or return."
+    - text: "Take care! Let us know whenever you need help with another shoe order or return."

@@ -3,16 +3,16 @@ version: "3.1"
 responses:
   utter_top_faqs:
     - text: |
-        Try out some of these questions you can use to get me to search your knowledge base:
+        Here are some popular questions about our shoe store you can ask me:
 
-        - 🤖 What is Rasa?
-        - 💬 What is CALM?
-        - 🔄 What is a flow?
-        - ⚙️ How do I customize my agent?
-        - 🧠 How does Rasa use LLMs?
+        - What shoe models do you sell and how much do they cost?
+        - What shoe sizes are available?
+        - How do I place a shoe order?
+        - Which orders are eligible for a return?
+        - How do I request a return?
       metadata:
         rephrase: True
-    - text: "You can ask me things like: what is Rasa, what is CALM, what is a flow, how do I customize my agent, or how does Rasa use LLMs."
+    - text: "You can ask me about our shoe models and prices, available sizes, how to place an order, which orders are eligible for a return, or how to request a return."
       channel: "browser_audio"
       metadata:
         rephrase: True

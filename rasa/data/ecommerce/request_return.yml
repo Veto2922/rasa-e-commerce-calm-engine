@@ -1,0 +1,52 @@
+flows:
+  request_return:
+    name: request return
+    description: Help the user submit a return request for an existing shoe order by collecting the order code (ORD-XXXX) and return reason, confirming the summary, and submitting it.
+    steps:
+      - id: collect_order_code
+        collect: order_code
+        description: Public order identifier starting with ORD- followed by at least 4 digits (e.g., ORD-1001, ORD-1002).
+        next:
+          - if: slots.backend_unavailable
+            then: backend_error_step
+          - if: not slots.is_order_eligible
+            then:
+              - action: utter_order_not_eligible
+                next: END
+          - else: collect_return_reason
+
+      - id: collect_return_reason
+        collect: return_reason
+        description: Brief explanation of why the customer is returning the order (3 to 300 characters; e.g., The size is too small, damaged on arrival).
+
+      - id: confirm_return_step
+        collect: confirm_return
+        ask_before_filling: true
+        description: Whether the user confirms submitting the return request for the specified order code and reason.
+        next:
+          - if: slots.confirm_return
+            then: create_return_step
+          - else:
+              - action: utter_return_cancelled
+                next: END
+
+      - id: create_return_step
+        action: action_create_return
+        next:
+          - if: slots.backend_unavailable
+            then: backend_error_step
+          - if: slots.action_error_code == "ORDER_NOT_ELIGIBLE" or slots.action_error_code == "DUPLICATE_RETURN"
+            then:
+              - action: utter_order_not_eligible
+                next: END
+          - if: slots.action_error_code is not null
+            then:
+              - action: utter_return_failed
+                next: END
+          - else:
+              - action: utter_return_created
+                next: END
+
+      - id: backend_error_step
+        action: utter_backend_unavailable
+        next: END

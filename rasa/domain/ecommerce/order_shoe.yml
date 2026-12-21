@@ -1,0 +1,103 @@
+version: "3.1"
+
+actions:
+  - validate_shoe_model
+  - validate_shoe_size
+  - validate_customer_name
+  - action_create_order
+
+slots:
+  shoe_model:
+    type: text
+    mappings:
+      - type: from_llm
+
+  shoe_size:
+    type: text
+    mappings:
+      - type: from_llm
+
+  customer_name:
+    type: text
+    mappings:
+      - type: from_llm
+
+  confirm_order:
+    type: bool
+    mappings:
+      - type: from_llm
+
+  matched_shoe_id:
+    type: any
+    mappings:
+      - type: controlled
+
+  matched_shoe_price:
+    type: float
+    mappings:
+      - type: controlled
+
+  available_models:
+    type: text
+    mappings:
+      - type: controlled
+
+  available_sizes:
+    type: text
+    mappings:
+      - type: controlled
+
+  last_order_code:
+    type: text
+    mappings:
+      - type: controlled
+
+responses:
+  utter_ask_shoe_model:
+    - text: "Which shoe model would you like to order?"
+      metadata:
+        rephrase: True
+
+  utter_ask_shoe_size:
+    - text: "What shoe size would you like?"
+      metadata:
+        rephrase: True
+
+  utter_ask_customer_name:
+    - text: "May I have your full name for the order?"
+      metadata:
+        rephrase: True
+
+  utter_invalid_shoe_model:
+    - text: "I couldn't find that shoe model in our catalog. Available models: {available_models}."
+
+  utter_invalid_shoe_size:
+    - text: "Please provide a valid numeric shoe size (for example, 40, 41, 42, or 42.5)."
+
+  utter_shoe_out_of_stock:
+    - text: "Sorry, that size is currently out of stock for {shoe_model}. In-stock sizes: {available_sizes}."
+
+  utter_invalid_customer_name:
+    - text: "Please provide a valid customer name (2 to 80 characters, using letters, spaces, hyphens, or apostrophes)."
+
+  utter_ask_confirm_order:
+    - text: "Please confirm your order: {shoe_model}, size {shoe_size}, for {customer_name} - Total: ${matched_shoe_price}. Shall I place this order?"
+      buttons:
+        - title: "Yes, place order"
+          payload: "/SetSlots(confirm_order=true)"
+        - title: "No, cancel"
+          payload: "/SetSlots(confirm_order=false)"
+
+  utter_order_created:
+    - text: "Your order has been placed! Order code: {last_order_code}."
+
+  utter_order_cancelled:
+    - text: "No problem, I have cancelled this order. Let me know if you'd like to place another order or request a return."
+      metadata:
+        rephrase: True
+
+  utter_order_out_of_stock:
+    - text: "Sorry, {shoe_model} in size {shoe_size} went out of stock before your order could be placed."
+
+  utter_order_failed:
+    - text: "Sorry, I couldn't place your order: {action_error_message}"

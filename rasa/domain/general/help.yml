@@ -4,22 +4,24 @@ slots:
   example_questions:
     type: text
     initial_value: |
-      - What can you do?
-      - Connect me to a human
-      - Browse FAQs
+      - Order Air Runner Pro in size 42 for Alice Smith
+      - Request a return for order ORD-1001
+      - What shoe models and prices do you offer?
+      - Connect me to a human support agent
     mappings:
       - type: controlled
 
 responses:
   utter_what_can_you_do:
     - text: |
-        I can help you with a few basics like:
-        - Connecting you to a human
-        - Help you try out the FAQs
-        - Collect your feedback
+        I can help you with:
+        - Placing a new shoe order (with live stock verification)
+        - Submitting a return request for an eligible order (`ORD-XXXX`)
+        - Answering shoe store FAQs (models, prices, sizes, and return policy)
+        - Connecting you to a human support agent or collecting your feedback
       metadata:
         rephrase: True
-    - text: "I can help you with a few things like connecting you to a human, testing out our FAQs, or collecting your feedback."
+    - text: "I can help you place a shoe order, request a return for an existing order, answer shoe store FAQs, connect you to a human support agent, or collect your feedback."
       channel: "browser_audio"
       metadata:
         rephrase: True
