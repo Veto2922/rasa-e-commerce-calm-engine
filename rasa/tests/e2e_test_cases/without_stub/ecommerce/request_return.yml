@@ -1,0 +1,44 @@
+test_cases:
+  - test_case: request return happy path
+    steps:
+      - user: "I need to return order ORD-1001"
+        assertions:
+          - flow_started: "request_return"
+          - slot_was_set:
+              - name: "order_code"
+                value: "ORD-1001"
+          - bot_uttered:
+              utter_name: "utter_ask_return_reason"
+      - user: "The size is too small"
+        assertions:
+          - slot_was_set:
+              - name: "return_reason"
+                value: "The size is too small"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_return"
+      - user: "Yes, submit return"
+        assertions:
+          - action_executed: "action_create_return"
+          - bot_uttered:
+              utter_name: "utter_return_created"
+
+  - test_case: request return ineligible order
+    steps:
+      - user: "I want to return ORD-1003"
+        assertions:
+          - flow_started: "request_return"
+          - action_executed: "validate_order_code"
+          - bot_uttered:
+              utter_name: "utter_order_not_eligible"
+
+  - test_case: request return cancelled at confirmation
+    steps:
+      - user: "Return ORD-1002 because the color is wrong"
+        assertions:
+          - flow_started: "request_return"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_return"
+      - user: "No, cancel"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_return_cancelled"

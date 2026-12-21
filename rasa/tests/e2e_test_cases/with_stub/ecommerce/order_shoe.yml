@@ -1,0 +1,71 @@
+stub_custom_actions:
+  validate_shoe_model:
+    events:
+      - event: slot
+        name: shoe_model
+        value: "Air Runner Pro"
+      - event: slot
+        name: backend_unavailable
+        value: false
+
+  validate_shoe_size:
+    events:
+      - event: slot
+        name: shoe_size
+        value: "42"
+      - event: slot
+        name: matched_shoe_id
+        value: 1
+      - event: slot
+        name: matched_shoe_price
+        value: 120.0
+      - event: slot
+        name: backend_unavailable
+        value: false
+
+  validate_customer_name:
+    events:
+      - event: slot
+        name: customer_name
+        value: "Alice Smith"
+
+  action_create_order:
+    events:
+      - event: slot
+        name: last_order_code
+        value: "ORD-1004"
+      - event: slot
+        name: backend_unavailable
+        value: false
+      - event: slot
+        name: action_error_code
+        value: null
+      - event: slot
+        name: action_error_message
+        value: null
+
+test_cases:
+  - test_case: stubbed order shoe happy path
+    steps:
+      - user: "I want to order Air Runner Pro in size 42 for Alice Smith"
+        assertions:
+          - flow_started: "order_shoe"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_order"
+      - user: "Yes"
+        assertions:
+          - action_executed: "action_create_order"
+          - bot_uttered:
+              utter_name: "utter_order_created"
+
+  - test_case: stubbed order shoe cancelled
+    steps:
+      - user: "Order Air Runner Pro size 42 for Alice Smith"
+        assertions:
+          - flow_started: "order_shoe"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_order"
+      - user: "No, cancel"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_order_cancelled"

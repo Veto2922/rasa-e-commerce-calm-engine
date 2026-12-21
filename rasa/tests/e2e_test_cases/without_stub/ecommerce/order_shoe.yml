@@ -1,0 +1,66 @@
+test_cases:
+  - test_case: order shoe happy path multi turn
+    steps:
+      - user: "I want to order shoes"
+        assertions:
+          - flow_started: "order_shoe"
+          - bot_uttered:
+              utter_name: "utter_ask_shoe_model"
+      - user: "Air Runner Pro"
+        assertions:
+          - slot_was_set:
+              - name: "shoe_model"
+                value: "Air Runner Pro"
+          - bot_uttered:
+              utter_name: "utter_ask_shoe_size"
+      - user: "42"
+        assertions:
+          - slot_was_set:
+              - name: "shoe_size"
+                value: "42"
+          - bot_uttered:
+              utter_name: "utter_ask_customer_name"
+      - user: "Alice Smith"
+        assertions:
+          - slot_was_set:
+              - name: "customer_name"
+                value: "Alice Smith"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_order"
+      - user: "Yes, place order"
+        assertions:
+          - action_executed: "action_create_order"
+          - bot_uttered:
+              utter_name: "utter_order_created"
+
+  - test_case: order shoe inline single shot
+    steps:
+      - user: "Order Air Runner Pro in size 42 for Alice Smith"
+        assertions:
+          - flow_started: "order_shoe"
+          - slot_was_set:
+              - name: "shoe_model"
+                value: "Air Runner Pro"
+              - name: "shoe_size"
+                value: "42"
+              - name: "customer_name"
+                value: "Alice Smith"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_order"
+      - user: "Yes"
+        assertions:
+          - action_executed: "action_create_order"
+          - bot_uttered:
+              utter_name: "utter_order_created"
+
+  - test_case: order shoe cancelled at confirmation
+    steps:
+      - user: "Order Air Runner Pro size 42 for Alice Smith"
+        assertions:
+          - flow_started: "order_shoe"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_order"
+      - user: "No, cancel it"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_order_cancelled"

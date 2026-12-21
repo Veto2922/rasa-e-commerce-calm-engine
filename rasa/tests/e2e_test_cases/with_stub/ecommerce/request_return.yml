@@ -1,0 +1,85 @@
+stub_custom_actions:
+  validate_order_code:
+    events:
+      - event: slot
+        name: order_code
+        value: "ORD-1001"
+      - event: slot
+        name: is_order_eligible
+        value: true
+      - event: slot
+        name: ineligibility_reason
+        value: null
+      - event: slot
+        name: backend_unavailable
+        value: false
+
+  ineligible_order_return::validate_order_code:
+    events:
+      - event: slot
+        name: order_code
+        value: "ORD-1003"
+      - event: slot
+        name: is_order_eligible
+        value: false
+      - event: slot
+        name: ineligibility_reason
+        value: "Order status is 'returned'."
+      - event: slot
+        name: backend_unavailable
+        value: false
+
+  validate_return_reason:
+    events:
+      - event: slot
+        name: return_reason
+        value: "The size is too small"
+
+  action_create_return:
+    events:
+      - event: slot
+        name: last_return_code
+        value: "RET-2001"
+      - event: slot
+        name: backend_unavailable
+        value: false
+      - event: slot
+        name: action_error_code
+        value: null
+      - event: slot
+        name: action_error_message
+        value: null
+
+test_cases:
+  - test_case: stubbed return happy path
+    steps:
+      - user: "I need to return order ORD-1001 because the size is too small"
+        assertions:
+          - flow_started: "request_return"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_return"
+      - user: "Yes"
+        assertions:
+          - action_executed: "action_create_return"
+          - bot_uttered:
+              utter_name: "utter_return_created"
+
+  - test_case: ineligible_order_return
+    steps:
+      - user: "I want to return ORD-1003"
+        assertions:
+          - flow_started: "request_return"
+          - bot_uttered:
+              utter_name: "utter_order_not_eligible"
+
+  - test_case: stubbed return cancelled
+    steps:
+      - user: "Return ORD-1001 because the size is too small"
+        assertions:
+          - flow_started: "request_return"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_return"
+      - user: "No, cancel"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_return_cancelled"

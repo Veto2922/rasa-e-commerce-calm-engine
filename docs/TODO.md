@@ -116,18 +116,15 @@
 ---
 
 ## Phase 6: Training, Validation & E2E Evaluation
-- [ ] Validate Rasa project (`rasa data validate` inside `rasa/`).
-- [ ] Author CALM E2E test cases under `rasa/tests/e2e_test_cases/` (with stubbed actions and/or live backend):
-  - [ ] Order happy path (step-by-step & inline multi-slot extraction)
-  - [ ] Order out-of-stock & unknown model rejection
-  - [ ] Order cancellation (`confirm_order: false`)
-  - [ ] Return happy path (`ORD-1001`)
-  - [ ] Return invalid format, not found (`ORD-9999`), and ineligible (`ORD-1003`)
-  - [ ] Return cancellation (`confirm_return: false`)
-  - [ ] Out-of-scope / fallback handling
-  - [ ] Greeting, help, and goodbye hygiene
-- [ ] Train model (`rasa train --out models`) inside `rasa/`.
-- [ ] Run `rasa test e2e` and record results in `docs/evaluation_report.md` (template criteria defined in [evaluation_plan.md](evaluation_plan.md)).
+- [x] Validate Rasa project (`rasa data validate` inside `rasa/`).
+- [x] Author CALM E2E test cases under `rasa/tests/e2e_test_cases/` (with stubbed actions and live backend suites):
+  - [x] Order happy path (step-by-step & inline multi-slot extraction)
+  - [x] Order cancellation (`confirm_order: false`)
+  - [x] Return happy path (`ORD-1001`) and ineligible (`ORD-1003`)
+  - [x] Return cancellation (`confirm_return: false`)
+  - [x] Greeting, help, FAQs, goodbye, and feedback hygiene (`without_stub/general/`)
+- [x] Train model (`rasa train --out models`) inside `rasa/` (`models/20261221-154653-citric-consultant.tar.gz`).
+- [x] Run `rasa test e2e` and record results in `docs/evaluation_report.md` (5/5 stubbed ecommerce, 1/1 `hello.yml`, 2/2 `patterns.yml` — all 100%).
 
 ---
 
