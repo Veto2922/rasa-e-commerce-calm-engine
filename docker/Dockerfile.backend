@@ -1,0 +1,37 @@
+FROM python:3.13-slim
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_NO_CACHE=1 \
+    UV_SYSTEM_PYTHON=1
+
+WORKDIR /app
+
+# Create a non-root user for runtime execution.
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+
+RUN uv pip install --system --no-cache \
+    "alembic==1.20.1" \
+    "asyncpg==0.32.0" \
+    "fastapi>=0.162.0" \
+    "httpx>=0.29.0" \
+    "loguru==0.8.0" \
+    "psycopg2-binary>=2.9.13" \
+    "pydantic-settings>=2.16.0" \
+    "python-dotenv>=1.0.0" \
+    "sqlalchemy>=2.0.50" \
+    "uvicorn[standard]>=0.50.0"
+
+COPY src/ /app/src/
+RUN mkdir -p /app/logs && chown -R appuser:appgroup /app
+
+USER appuser
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4)" || exit 1
+
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]

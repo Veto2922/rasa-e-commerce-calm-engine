@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+
+      - name: Run ruff check
+        run: uvx ruff check src rasa/actions tests
+
+  test-and-validate:
+    name: Tests & Rasa CALM Validation
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: test
+      GRADIO_ANALYTICS_ENABLED: "False"
+      RASA_TELEMETRY_ENABLED: "false"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run pytest
+        run: uv run pytest -v
+
+      - name: Validate Rasa CALM project
+        if: ${{ secrets.RASA_LICENSE != '' }}
+        working-directory: rasa
+        env:
+          RASA_LICENSE: ${{ secrets.RASA_LICENSE }}
+          RASA_ACTION_ENDPOINT_URL: http://localhost:5055/webhook
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: "5432"
+          POSTGRES_DB: shoes_ops
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: change_me
+        run: uv run rasa data validate

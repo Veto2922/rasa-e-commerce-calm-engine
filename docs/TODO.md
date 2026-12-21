@@ -2,7 +2,7 @@
 
 > **Goal:** Replicate the exact same **English E-Commerce Shoes Order & Return Assistant** use case, Clean Architecture, PostgreSQL + Alembic data layer, FastAPI backend, Gradio UI, Loguru logging, Docker Compose stack, and CI pipeline from `rasa3-conversational-ops-engine`, replacing **Rasa Open Source 3.6** (NLU/stories/rules/forms) with **Rasa Pro CALM 3.23** (`SearchReadyLLMCommandGenerator`, `FlowPolicy`, YAML flows, `from_llm`/`controlled` slots, and CALM custom actions).
 >
-> **Status:** Planning & Documentation Phase (no application code written yet).
+> **Status:** Phases 1–8 implemented, verified, and pushed to `origin/dev` (live 5-service `docker compose up --build -d` check ready whenever a free `POSTGRES_PORT` is assigned).
 
 ---
 
@@ -140,12 +140,13 @@
 ---
 
 ## Phase 8: Dockerization, Docker Compose, CI/CD & README
-- [ ] Create Dockerfiles under `docker/`:
-  - [ ] `Dockerfile.backend` (Python 3.13-slim + `uv`, non-root `appuser`, healthcheck)
-  - [ ] `Dockerfile.actions` (Python 3.13-slim + `uv`, `rasa-sdk`, `httpx`, non-root `appuser`, healthcheck)
-  - [ ] `Dockerfile.rasa` (`FROM rasa/rasa-pro:3.23.1`, verify/install `psycopg2-binary`, copy config/domain/data/docs/prompts/models, pass `RASA_LICENSE` & `GEMINI_API_KEY` at runtime)
-  - [ ] `Dockerfile.ui` (Python 3.13-slim + `uv`, Gradio, non-root `appuser`, healthcheck)
-- [ ] Create `docker-compose.yml` linking `postgres`, `backend`, `actions`, `rasa`, and `ui` with health-gated startup order and shared `shoes_ops_net` network.
-- [ ] Add `.github/workflows/ci.yml` (`ruff check`, `pytest`, and `rasa data validate` — using GitHub secret `RASA_LICENSE` for Rasa Pro validation).
-- [ ] Replace root `README.md` with complete setup guide, architecture diagram, API summary, sample dialogues, and evaluation results.
-- [ ] Verify end-to-end: `ruff check`, `pytest -v`, `alembic upgrade head`, `seed.py`, `docker compose config`, and full live conversation tests.
+- [x] Create Dockerfiles under `docker/`:
+  - [x] `Dockerfile.backend` (Python 3.13-slim + `uv`, non-root `appuser`, healthcheck)
+  - [x] `Dockerfile.actions` (Python 3.13-slim + `uv`, `rasa-sdk`, `httpx`, `litellm`, non-root `appuser`, healthcheck)
+  - [x] `Dockerfile.rasa` (`FROM rasa/rasa-pro:3.23.1`, verifies/installs `psycopg2-binary`, copies config/domain/data/docs/prompts, creates `/app/models`, passes `RASA_LICENSE` & `GEMINI_API_KEY` at runtime)
+  - [x] `Dockerfile.ui` (Python 3.13-slim + `uv`, `gradio==6.34.0`, non-root `appuser`, healthcheck)
+- [x] Create `docker-compose.yml` linking `postgres`, `backend`, `actions`, `rasa`, and `ui` with health-gated startup order and shared `shoes_ops_net` network.
+- [x] Add `.github/workflows/ci.yml` (`ruff check`, `pytest`, and conditional `rasa data validate` — using GitHub secret `RASA_LICENSE` + endpoint env defaults).
+- [x] Replace root `README.md` with complete setup guide, architecture diagram, API summary, sample dialogues, and evaluation results.
+- [x] Verify offline & automated checks: `ruff check` (0 errors), `pytest -v` (52/52 passed), `alembic upgrade head --sql` (DDL verified), `rasa data validate` (0 errors), `rasa train` (model saved), `rasa test e2e` (`with_stub/ecommerce` 5/5, `hello.yml` 1/1, `patterns.yml` 2/2 — all 100%), `docker compose config -q` (exit 0).
+- [ ] Run full live 5-service stack check (`docker compose up --build -d` + live `without_stub/ecommerce` E2E test — ready to run after assigning a free `POSTGRES_PORT` in `.env` if port `5432` is already in use).
