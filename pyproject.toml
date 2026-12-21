@@ -5,5 +5,44 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.162.7",
+    "gradio>=5",
+    "httpx>=0.29.0",
+    "loguru>=0.8.0",
+    "psycopg2-binary>=2.9.13",
+    "pydantic-settings>=2.16.4",
+    "python-dotenv>=1.2.4",
     "rasa-pro>=3.23.1",
+    "sqlalchemy>=2.0.59",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.uv]
+override-dependencies = [
+    "tomlkit>=0.15.0,<0.16.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+extend-exclude = ["src/database/alembic/versions"]
+
+[tool.ruff.lint]
+ignore = [
+    "B008",    # FastAPI Depends/Query in parameter defaults
+    "PLE1205", # Loguru uses `{}` formatting instead of stdlib `%s`
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.8",
 ]

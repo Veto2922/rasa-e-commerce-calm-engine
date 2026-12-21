@@ -230,3 +230,8 @@ results/
 *.db
 *.db-shm
 *.db-wal
+
+# Application logs
+logs/*.log
+logs/*.zip
+!logs/.gitkeep

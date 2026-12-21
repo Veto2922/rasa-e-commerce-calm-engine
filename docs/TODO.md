@@ -35,21 +35,21 @@
 ---
 
 ## Phase 2: Modular Project Structure, Dependencies & Configuration
-- [ ] Add required dependencies using `uv add` (and dev group with `uv add --dev`):
-  - Runtime: `alembic`, `asyncpg`, `loguru`, `python-dotenv`, `gradio>=5` (explicitly declare `fastapi`, `uvicorn[standard]`, `httpx`, `pydantic-settings`, `sqlalchemy`, `psycopg2-binary` in `pyproject.toml`).
+- [x] Add required dependencies using `uv add` (and dev group with `uv add --dev`):
+  - Runtime: `alembic`, `asyncpg`, `loguru`, `python-dotenv`, `gradio>=5` (`gradio==6.34.0` installed with `tomlkit` uv override; explicitly declared `fastapi`, `uvicorn[standard]`, `httpx`, `pydantic-settings`, `sqlalchemy`, `psycopg2-binary` in `pyproject.toml`).
   - Dev: `pytest`, `pytest-asyncio`, `ruff`.
-- [ ] Configure `[tool.ruff]` in `pyproject.toml` (`target-version = "py313"`, `line-length = 88`, exclude `src/database/alembic/versions`).
-- [ ] Create the modular directory layout:
+- [x] Configure `[tool.ruff]` in `pyproject.toml` (`target-version = "py313"`, `line-length = 88`, exclude `src/database/alembic/versions`).
+- [x] Create the modular directory layout:
   - `src/` (`core/`, `database/models/`, `database/repositories/`, `database/alembic/`, `schemas/`, `services/`, `routes/`, `ui/`)
   - `tests/`
   - `docker/`
   - `logs/` (with `.gitkeep`)
   - `.github/workflows/`
-- [ ] Add `.env.example`, `.dockerignore`, and update `.gitignore` (ignore `.env`, `logs/*.log`, `rasa/models/`, `.rasa/`, etc.).
-- [ ] Preserve Rasa Pro / Gemini env vars (`RASA_LICENSE`, `GEMINI_API_KEY`) alongside all app/DB/service vars in `.env.example` (do not commit secrets).
-- [ ] Implement `src/core/config.py` using **Pydantic v2 `pydantic_settings.BaseSettings`** (`SettingsConfigDict`, `@field_validator`).
-- [ ] Implement `src/core/logging.py` with **Loguru** (console/JSON stdout + rotating `<service>.log` and `<service>_error.log` in `logs/` + stdlib logging interception).
-- [ ] Implement `src/core/exceptions.py` with custom `AppException` hierarchy and FastAPI exception handlers returning the standard JSON error envelope.
+- [x] Add `.env.example`, `.dockerignore`, and update `.gitignore` (ignore `.env`, `logs/*.log`, `rasa/models/`, `.rasa/`, etc.).
+- [x] Preserve Rasa Pro / Gemini env vars (`RASA_LICENSE`, `GEMINI_API_KEY`) alongside all app/DB/service vars in `.env.example` (do not commit secrets).
+- [x] Implement `src/core/config.py` using **Pydantic v2 `pydantic_settings.BaseSettings`** (`SettingsConfigDict`, `@field_validator`).
+- [x] Implement `src/core/logging.py` with **Loguru** (console/JSON stdout + rotating `<service>.log` and `<service>_error.log` in `logs/` + stdlib logging interception).
+- [x] Implement `src/core/exceptions.py` with custom `AppException` hierarchy and FastAPI exception handlers returning the standard JSON error envelope.
 
 ---
 
