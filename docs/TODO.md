@@ -54,20 +54,20 @@
 ---
 
 ## Phase 3: PostgreSQL + SQLAlchemy 2.0 + Alembic + Seed Data (`src/database/`)
-- [ ] Implement `src/database/base.py` using SQLAlchemy 2.0 `DeclarativeBase` with naming conventions.
-- [ ] Implement `src/database/session.py` (`to_async_database_url`, `to_sync_database_url`, `create_db_engine`, `create_session_factory`, `get_db`).
-- [ ] Create 3 SQLAlchemy 2.0 ORM models in `src/database/models/`:
-  - [ ] `Shoe` (`shoes` table — `id`, `name`, `size`, `price`, `stock_quantity`, `uq_shoes_name_size`, `ix_shoes_name_lower`, check constraints).
-  - [ ] `Order` (`orders` table — `id`, `order_code`, `customer_name`, `shoe_id`, `status`, `total_price`, `created_at`, `ON DELETE RESTRICT`, regex/status/length checks).
-  - [ ] `ReturnRequest` (`return_requests` table — `id`, `return_code`, `order_id`, `reason`, `status`, `created_at`, partial unique index `uq_return_requests_active_order`, `ON DELETE RESTRICT`, checks).
-- [ ] Implement async repositories in `src/database/repositories/`:
-  - [ ] `ShoeRepository`
-  - [ ] `OrderRepository` (with `order_code_seq` sequence generator & `SELECT ... FOR UPDATE` / atomic stock decrement)
-  - [ ] `ReturnRepository` (with `return_code_seq` sequence generator & active return duplicate check)
-- [ ] Configure Alembic in `src/database/alembic.ini` and `src/database/alembic/env.py` (sync URL conversion + `%` escaping).
-- [ ] Create initial migration `0001_initial_schema.py` (sequences `order_code_seq` starting at `1001`, `return_code_seq` starting at `2001`, tables, indexes, check constraints, partial unique index).
-- [ ] Implement idempotent `src/database/seed.py` seeding the exact **16 shoe SKUs** and **3 demo orders** (`ORD-1001`, `ORD-1002`, `ORD-1003`) plus `sync_order_code_sequence`.
-- [ ] Configure `SQLTrackerStore` (PostgreSQL via env vars) in `rasa/endpoints.yml`.
+- [x] Implement `src/database/base.py` using SQLAlchemy 2.0 `DeclarativeBase` with naming conventions.
+- [x] Implement `src/database/session.py` (`to_async_database_url`, `to_sync_database_url`, `create_db_engine`, `create_session_factory`, `get_db`).
+- [x] Create 3 SQLAlchemy 2.0 ORM models in `src/database/models/`:
+  - [x] `Shoe` (`shoes` table — `id`, `name`, `size`, `price`, `stock_quantity`, `uq_shoes_name_size`, `ix_shoes_name_lower`, check constraints).
+  - [x] `Order` (`orders` table — `id`, `order_code`, `customer_name`, `shoe_id`, `status`, `total_price`, `created_at`, `ON DELETE RESTRICT`, regex/status/length checks).
+  - [x] `ReturnRequest` (`return_requests` table — `id`, `return_code`, `order_id`, `reason`, `status`, `created_at`, partial unique index `uq_return_requests_active_order`, `ON DELETE RESTRICT`, checks).
+- [x] Implement async repositories in `src/database/repositories/`:
+  - [x] `ShoeRepository`
+  - [x] `OrderRepository` (with `order_code_seq` sequence generator & `SELECT ... FOR UPDATE` / atomic stock decrement)
+  - [x] `ReturnRepository` (with `return_code_seq` sequence generator & active return duplicate check)
+- [x] Configure Alembic in `src/database/alembic.ini` and `src/database/alembic/env.py` (sync URL conversion + `%` escaping).
+- [x] Create initial migration `0001_initial_schema.py` (sequences `order_code_seq` starting at `1001`, `return_code_seq` starting at `2001`, tables, indexes, check constraints, partial unique index).
+- [x] Implement idempotent `src/database/seed.py` seeding the exact **16 shoe SKUs** and **3 demo orders** (`ORD-1001`, `ORD-1002`, `ORD-1003`) plus `sync_order_code_sequence`.
+- [x] Configure `SQLTrackerStore` (PostgreSQL via env vars) in `rasa/endpoints.yml`.
 
 ---
 
