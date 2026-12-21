@@ -72,21 +72,21 @@
 ---
 
 ## Phase 4: FastAPI Backend (`src/schemas/`, `src/services/`, `src/routes/`, `src/main.py`)
-- [ ] Define Pydantic v2 request/response schemas in `src/schemas/`:
-  - [ ] `order.py` (`ShoeItem`, `ShoeListResponse`, `OrderCreateRequest`, `OrderResponse`)
-  - [ ] `return_request.py` (`ReturnCreateRequest`, `ReturnResponse`)
-  - [ ] `chat.py` (`ChatRequest`, `ChatButton`, `ChatMessage`, `ChatResponse`)
-- [ ] Implement DI services in `src/services/`:
-  - [ ] `OrderService` (catalog listing, atomic order placement, order lookup with computed return eligibility)
-  - [ ] `ReturnService` (eligibility verification, atomic return creation, duplicate-return `409` translation, lookup)
-  - [ ] `ChatService` (async proxy to Rasa REST webhook `{RASA_URL}/webhooks/rest/webhook`)
-- [ ] Implement `src/routes/dependencies.py` and split FastAPI routers:
-  - [ ] `health.py` (`GET /api/v1/health`)
-  - [ ] `orders.py` (`GET /api/v1/orders/shoes`, `POST /api/v1/orders`, `GET /api/v1/orders/{order_code}`)
-  - [ ] `returns.py` (`POST /api/v1/returns`, `GET /api/v1/returns/{return_code}`)
-  - [ ] `chat.py` (`POST /api/v1/chat`)
-- [ ] Wire app factory, lifespan (Loguru + shared `httpx.AsyncClient` + engine disposal), exception handlers, and routers in `src/main.py`.
-- [ ] Add `pytest` unit & endpoint tests (`tests/conftest.py`, `tests/test_schemas.py`, `tests/test_services.py`, `tests/test_routes.py`).
+- [x] Define Pydantic v2 request/response schemas in `src/schemas/`:
+  - [x] `order.py` (`ShoeResponse`, `ShoeListResponse`, `OrderCreateRequest`, `OrderResponse`)
+  - [x] `return_request.py` (`ReturnCreateRequest`, `ReturnResponse`)
+  - [x] `chat.py` (`ChatRequest`, `ChatButton`, `ChatMessage`, `ChatResponse`)
+- [x] Implement DI services in `src/services/`:
+  - [x] `OrderService` (catalog listing, atomic order placement, order lookup with computed return eligibility)
+  - [x] `ReturnService` (eligibility verification, atomic return creation, duplicate-return `409` translation, lookup)
+  - [x] `ChatService` (async proxy to Rasa REST webhook `{RASA_URL}/webhooks/rest/webhook`)
+- [x] Implement `src/routes/dependencies.py` and split FastAPI routers:
+  - [x] `health.py` (`GET /api/v1/health`)
+  - [x] `orders.py` (`GET /api/v1/orders/shoes`, `POST /api/v1/orders`, `GET /api/v1/orders/{order_code}`)
+  - [x] `returns.py` (`POST /api/v1/returns`, `GET /api/v1/returns/{return_code}`)
+  - [x] `chat.py` (`POST /api/v1/chat`)
+- [x] Wire app factory, lifespan (Loguru + shared `httpx.AsyncClient` + engine disposal), exception handlers, and routers in `src/main.py`.
+- [x] Add `pytest` unit & endpoint tests (`tests/conftest.py`, `tests/test_schemas.py`, `tests/test_services.py`, `tests/test_routes.py`).
 
 ---
 
