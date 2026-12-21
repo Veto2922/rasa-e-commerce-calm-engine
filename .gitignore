@@ -224,7 +224,8 @@ __marimo__/
 
 
 # Rasa
-models/
+/models/
+rasa/models/
 .rasa/
 results/
 *.db
