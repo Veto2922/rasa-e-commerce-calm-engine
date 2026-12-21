@@ -129,13 +129,13 @@
 ---
 
 ## Phase 7: Gradio Chat UI (`src/ui/gradio_app.py`)
-- [ ] Implement `src/ui/gradio_app.py` connected strictly to FastAPI `POST /api/v1/chat`:
-  - [ ] `ChatAPIClient` + `ChatClientProtocol` + `ChatSessionController`
-  - [ ] Gradio 5+ compatible `gr.Chatbot` format (`messages` dicts or checked against installed version)
-  - [ ] Example order & return prompts (`Air Runner Pro`, `Classic Street`, `ORD-1001`, `ORD-1002`)
-  - [ ] Session reset button (rotates `sender_id`)
-  - [ ] Loguru logging to `logs/ui.log` / `logs/ui_error.log`
-- [ ] Add `pytest` unit tests in `tests/test_ui.py`.
+- [x] Implement `src/ui/gradio_app.py` connected strictly to FastAPI `POST /api/v1/chat`:
+  - [x] `ChatAPIClient` + `ChatClientProtocol` + `ChatSessionController`
+  - [x] Gradio 6 (`6.34.0`) compatible `gr.Chatbot` messages format (`{"role": ..., "content": ...}`)
+  - [x] Example order, return & FAQ prompts (`Air Runner Pro`, `Classic Street`, `ORD-1001`, `ORD-1002`)
+  - [x] Session reset button (rotates `sender_id`)
+  - [x] Loguru logging to `logs/ui.log` / `logs/ui_error.log`
+- [x] Add `pytest` unit tests in `tests/test_ui.py`.
 
 ---
 
