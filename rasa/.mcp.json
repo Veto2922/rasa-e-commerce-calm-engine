@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "rasa-tools": {
+      "command": "D:\\GAN_AI\\agent_framwork\\rasa\\rasa-e-commerce-calm-engine\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "rasa",
+        "tools",
+        "run",
+        "--mode",
+        "stdio",
+        "--project-path",
+        "D:\\GAN_AI\\agent_framwork\\rasa\\rasa-e-commerce-calm-engine\\rasa"
+      ]
+    }
+  }
+}

@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Rasa
+models/
+.rasa/
+results/
+*.db
+*.db-shm
+*.db-wal
